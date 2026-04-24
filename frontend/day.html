@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单日下钻分析</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">舆情监测系统</div>
+      <a class="nav-item" href="dashboard.html">总览看板</a>
+      <a class="nav-item active" href="day.html">单日下钻</a>
+      <button class="nav-item nav-button" id="logoutBtn">退出登录</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>单日下钻分析</h1>
+          <div class="muted">用于回答“为什么 3 月 28 日如此消极、具体到商家和原因”的问题</div>
+        </div>
+        <div class="filters">
+          <select id="dateSelect"></select>
+          <button id="loadDateBtn">查看该日</button>
+        </div>
+      </header>
+
+      <section class="card-grid four">
+        <div class="card"><div class="label">当日负面评论数</div><div class="value" id="currentNegativeCount">-</div><div class="subtext" id="currentNegativeRatio">负面占比：-%</div></div>
+        <div class="card"><div class="label">前一日负面评论数</div><div class="value" id="previousNegativeCount">-</div><div class="subtext" id="previousNegativeRatio">前一日占比：-%</div></div>
+        <div class="card"><div class="label">日均负面评论</div><div class="value" id="averageDailyNegative">-</div><div class="subtext" id="trendDirection">趋势：-</div></div>
+        <div class="card"><div class="label">重点风险商家</div><div class="value shop" id="focusShop">-</div><div class="subtext" id="focusShopRatio">主要原因：-</div></div>
+      </section>
+
+      <section class="card-grid two">
+        <div class="panel">
+          <div class="panel-title">该日负面原因聚合卡片</div>
+          <div id="reasonCards" class="reason-grid"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">重点风险商家排行</div>
+          <div id="shopRanking" class="shop-ranking"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">单日原因分布图</div>
+        <div id="reasonChart" class="chart"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">建议联动</div>
+        <ul id="suggestionList" class="suggestion-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">该日所有负面评论列表（分页）</div>
+          <div class="muted">表格字段：店铺、区域、评分、配送时长、评论原文</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>店铺</th><th>区域</th><th>评分</th><th>配送时长</th><th>评论原文</th><th>原因标签</th></tr>
+            </thead>
+            <tbody id="negativeBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <button id="negPrev">上一页</button>
+          <span id="negPageInfo"></span>
+          <button id="negNext">下一页</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/day.js"></script>
+</body>
+</html>

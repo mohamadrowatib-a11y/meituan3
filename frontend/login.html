@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统登录</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-body">
+  <div class="login-shell">
+    <div class="login-card">
+      <div class="login-title">美团外卖舆情监测系统</div>
+      <div class="login-subtitle">演示登录页（多页结构）</div>
+      <form id="loginForm" class="login-form">
+        <label>用户名</label>
+        <input id="username" type="text" placeholder="admin / teacher / analyst" value="teacher">
+        <label>密码</label>
+        <input id="password" type="password" placeholder="输入密码" value="123456">
+        <button type="submit">登录系统</button>
+        <div id="loginMessage" class="login-message"></div>
+      </form>
+      <div class="login-help">
+        演示账号：teacher / 123456　admin / admin123　analyst / analyst123
+      </div>
+    </div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

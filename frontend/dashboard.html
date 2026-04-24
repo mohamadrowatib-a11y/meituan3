@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>舆情总览</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">舆情监测系统</div>
+      <a class="nav-item active" href="dashboard.html">总览看板</a>
+      <a class="nav-item" href="day.html">单日下钻</a>
+      <button class="nav-item nav-button" id="logoutBtn">退出登录</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>基于情感分析的美团外卖舆情监测系统</h1>
+          <div class="muted">支持趋势图下钻、重点风险商家分析、分页列表与建议联动</div>
+        </div>
+        <div id="welcomeUser" class="badge"></div>
+      </header>
+
+      <section class="card-grid four">
+        <div class="card"><div class="label">评论总量</div><div class="value" id="total">-</div><div class="subtext">全部样本总数</div></div>
+        <div class="card"><div class="label">积极评论</div><div class="value" id="positive">-</div><div class="subtext">正向口碑</div></div>
+        <div class="card"><div class="label">消极评论</div><div class="value" id="negative">-</div><div class="subtext" id="warning">预警等级：-</div></div>
+        <div class="card"><div class="label">重点风险商家</div><div class="value shop" id="topRiskShop">-</div><div class="subtext" id="negativeRatio">负面占比：-%</div></div>
+      </section>
+
+      <section class="card-grid two">
+        <div class="panel">
+          <div class="panel-title">情感占比</div>
+          <div id="pieChart" class="chart"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">高频负面原因</div>
+          <div id="keywordChart" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">舆情趋势（点击折线点可下钻到单日原因）</div>
+          <div class="muted">老师提到的 2026-03-28 异常，可直接点击对应日期</div>
+        </div>
+        <div id="trendChart" class="chart large"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">评论明细（分页）</div>
+          <div class="filters">
+            <select id="sentimentFilter">
+              <option value="">全部情感</option>
+              <option value="积极">积极</option>
+              <option value="中性">中性</option>
+              <option value="消极">消极</option>
+            </select>
+            <select id="districtFilter"><option value="">全部区域</option></select>
+            <select id="shopFilter"><option value="">全部商家</option></select>
+            <button id="resetBtn">重置</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>店铺</th><th>区域</th><th>日期</th><th>评分</th><th>配送时长</th><th>评论原文</th><th>情感</th></tr>
+            </thead>
+            <tbody id="reviewBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <button id="prevPage">上一页</button>
+          <span id="pageInfo"></span>
+          <button id="nextPage">下一页</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">文本即时分析</div>
+        <div class="analysis-layout">
+          <div>
+            <textarea id="text" placeholder="输入一条评论，例如：送得太慢了，饭都凉了，包装还破了"></textarea>
+            <div class="analysis-toolbar">
+              <div class="field-inline"><span>评分</span><input id="rating" type="number" min="1" max="5" value="4"></div>
+              <div class="field-inline"><span>配送时长</span><input id="deliveryMinutes" type="number" min="10" max="120" value="30"></div>
+              <button id="analyzeBtn">分析</button>
+            </div>
+          </div>
+          <div class="result-box" id="analyzeResult">
+            <div class="result-title">分析结果</div>
+            <div class="muted">输入评论后点击“分析”。</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
